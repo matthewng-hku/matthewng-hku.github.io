@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Matthew Ng</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f8fafc;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #1d4ed8;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.6;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0.85rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .brand {
+      font-weight: 700;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .topnav {
+      display: flex;
+      gap: 1.25rem;
+      font-size: 0.95rem;
+    }
+    .topnav a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+    .topnav a:hover { color: var(--accent); }
+    .layout {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem;
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+    .sidebar {
+      position: sticky;
+      top: 4.5rem;
+      padding: 1.5rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    .avatar {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: #0f172a;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+    .sidebar h1 {
+      margin: 0 0 0.25rem;
+      font-size: 1.25rem;
+    }
+    .sidebar p {
+      margin: 0.2rem 0;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+    .sidebar-links {
+      margin-top: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      font-size: 0.92rem;
+    }
+    .sidebar-links a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .sidebar-links a:hover { text-decoration: underline; }
+    main section {
+      margin-bottom: 2.75rem;
+      scroll-margin-top: 4.5rem;
+    }
+    main h2 {
+      margin: 0 0 1rem;
+      font-size: 1.3rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .item { margin-bottom: 1.35rem; }
+    .item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .item-title { font-weight: 600; }
+    .item-date {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .item p {
+      margin: 0.3rem 0 0;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+    .card {
+      padding: 1.25rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    .card h3 {
+      margin: 0 0 0.5rem;
+      font-size: 1.08rem;
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 0.75rem;
+    }
+    .tag {
+      font-size: 0.78rem;
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+      background: #e2e8f0;
+      color: #1e293b;
+    }
+    .card-links {
+      margin-top: 0.85rem;
+      display: flex;
+      gap: 1.25rem;
+      font-size: 0.93rem;
+    }
+    .card-links a, #contact a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .card-links a:hover, #contact a:hover { text-decoration: underline; }
+    footer {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 1.5rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    @media (max-width: 768px) {
+      .layout {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+      .sidebar { position: static; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#">Matthew Ng</a>
+      <nav class="topnav">
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="avatar">MN</div>
+      <h1>Matthew Ng</h1>
+      <p>BBA (Accounting) &amp; LLB</p>
+      <p>The University of Hong Kong, 2027</p>
+      <div class="sidebar-links">
+        <a href="https://github.com/matthewng-hku" target="_blank" rel="noopener">GitHub (@matthewng-hku)</a>
+        <a href="#contact">Email</a>
+      </div>
+    </aside>
+
+    <main>
+      <section id="education">
+        <h2>Education</h2>
+        <p><strong>Matthew Ng</strong> — BBA (Accounting) &amp; LLB · The University of Hong Kong, 2027</p>
+      </section>
+
+      <section id="experience">
+        <h2>Experience</h2>
+
+        <div class="item">
+          <div class="item-header">
+            <span class="item-title">Plowman Chambers — Mini-Pupil</span>
+            <span class="item-date">September 2026</span>
+          </div>
+          <p>Completed a two-week mini-pupillage under Mr. Kenny Lau, attending criminal and regulatory trials and preparing sentencing research.</p>
+        </div>
+
+        <div class="item">
+          <div class="item-header">
+            <span class="item-title">Department of Justice (Hong Kong) — Civil Division Intern</span>
+            <span class="item-date">August 2026</span>
+          </div>
+          <p>Drafted legal advice in the Civil Advisory Unit on personal data privacy (PDPO) compliance, access to information, employees' compensation, and tort claims.</p>
+        </div>
+
+        <div class="item">
+          <div class="item-header">
+            <span class="item-title">Paul Hastings — Capital Markets Intern</span>
+            <span class="item-date">July 2026</span>
+          </div>
+          <p>Supported Hong Kong Main Board IPO execution, including prospectus drafting, corporate record verification, post-IPO Listing Rules compliance announcements, and financial disclosure reconciliation.</p>
+        </div>
+
+        <div class="item">
+          <div class="item-header">
+            <span class="item-title">Pinsent Masons — Construction Dispute &amp; Advisory Intern</span>
+            <span class="item-date">June to July 2026</span>
+          </div>
+          <p>Drafted research memoranda on delay and disruption, loss and expense, force majeure, and sanctions under standard-form contracts, and assisted with HKIAC arbitrations.</p>
+        </div>
+
+        <div class="item">
+          <div class="item-header">
+            <span class="item-title">Securities and Futures Commission (SFC) — Enforcement Division Intern</span>
+            <span class="item-date">June to July 2025</span>
+          </div>
+          <p>Assisted in listed-company fraud and misconduct investigations and analysed financial statements, corporate disclosures, and statutory submissions to identify reporting discrepancies.</p>
+        </div>
+
+        <div class="item">
+          <div class="item-header">
+            <span class="item-title">Rede Chambers &amp; Denis Chang's Chambers — Mini-Pupil</span>
+            <span class="item-date">June to July 2024 · August 2025</span>
+          </div>
+          <p>Drafted pleadings and written submissions across shareholder, contractual, probate, trust, and HKEX delisting judicial review disputes.</p>
+        </div>
+      </section>
+
+      <section id="projects">
+        <h2>Projects</h2>
+        <div class="card">
+          <h3>Busy Directors: Who Has Them, Do They Matter, and Does the Market Know?</h3>
+          <div class="tags">
+            <span class="tag">R</span>
+            <span class="tag">tidyverse</span>
+            <span class="tag">ggplot2</span>
+            <span class="tag">stargazer</span>
+            <span class="tag">sandwich</span>
+            <span class="tag">rsample</span>
+            <span class="tag">WRDS</span>
+          </div>
+          <p>Empirical corporate governance study examining whether independent directors holding 2 or more outside public board seats weaken monitoring or bring valuable expertise, whether executive directors differ, and whether unexpected busyness predicts 12-month post-meeting stock returns across 19,572 non-financial, non-utility S&amp;P 1500 firm-years (2007–2024).</p>
+          <p><strong>Finding:</strong> Firm size strongly drives board busyness (+9.4 percentage points from P25 to P75 assets, p &lt; 0.001); controlling for size and lagged outcomes, busier boards have slightly higher subsequent Tobin's Q (0.073, firm-clustered p = 0.025) with no weaker ROA or earnings quality, no executive-director penalty, and no reliable post-meeting return spread (2.3 pp, p = 0.089).</p>
+          <div class="card-links">
+            <a href="/analyzing-busy-directors/">Report (PDF)</a>
+            <a href="https://github.com/matthewng-hku/analyzing-busy-directors" target="_blank" rel="noopener">Code on GitHub</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact">
+        <h2>Contact</h2>
+        <p>Email: <a href="mailto:ngmatthew04@gmail.com">ngmatthew04@gmail.com</a></p>
+        <p>GitHub: <a href="https://github.com/matthewng-hku" target="_blank" rel="noopener">https://github.com/matthewng-hku</a></p>
+      </section>
+    </main>
+  </div>
+
+  <footer>
+    Built with GitHub Pages. Last updated December 2026.
+  </footer>
+</body>
+</html>
